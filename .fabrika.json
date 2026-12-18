@@ -1,0 +1,38 @@
+{
+  "name": "gonb-spam-filter",
+  "title": "GoNB: Saf Go ile Naive Bayes Metin Sınıflandırıcı (Spam Filtresi) ve CLI",
+  "description": "A dependency-free Naive Bayes text classifier in pure Go that trains on labeled messages, persists the model as JSON, and classifies new text via a CLI with evaluation metrics.",
+  "features": [
+    "Multinomial Naive Bayes algoritmasının harici kütüphane kullanmadan sıfırdan uygulanması",
+    "Tokenizer: küçük harfe çevirme, noktalama temizleme, Unicode (Türkçe karakter) desteği ve basit stop-word filtresi",
+    "Laplace (add-one) yumuşatma ve log-olasılık hesabı ile sayısal alt akış (underflow) önleme",
+    "CSV formatında (label,text) etiketli veri setinden eğitim: `gonb train --data data.csv --model model.json`",
+    "Modeli JSON olarak kaydetme/yükleme (sürümlü şema, bozuk dosya için hata yönetimi)",
+    "Sınıflandırma komutu: `gonb predict --model model.json \"metin\"` ile sınıf ve olasılık çıktısı, stdin desteği",
+    "Değerlendirme komutu: train/test ayrımı (sabit seed ile tekrarlanabilir), accuracy, precision, recall, F1 ve confusion matrix",
+    "Modelin en belirleyici kelimelerini listeleyen `explain` komutu (her sınıf için en yüksek log-oran)",
+    "Repoda küçük, lisans sorunu olmayan elle hazırlanmış örnek veri seti (Türkçe ve İngilizce karışık)",
+    "Tablo tabanlı birim testleri, golden-file testi ve kaydet/yükle round-trip testi"
+  ],
+  "concepts": [
+    "Olasılık ve Bayes teoremi, 'naive' bağımsızlık varsayımı",
+    "Bag-of-words metin temsili ve tokenization kararları",
+    "Laplace yumuşatma ve log uzayında hesaplama (underflow)",
+    "Train/test ayrımı, overfitting ve değerlendirme metrikleri (precision/recall/F1, confusion matrix)",
+    "Go paket tasarımı: internal paketler, arayüzler, küçük cmd/ katmanı",
+    "encoding/json ile serileştirme, encoding/csv ile veri okuma, flag ile alt komutlar",
+    "Go'da tablo tabanlı testler, testdata dizini ve tekrarlanabilir rastgelelik (math/rand seed)"
+  ],
+  "stretch_goals": [
+    "Bigram özellikleri ekleyip accuracy üzerindeki etkisini ölçmek",
+    "TF-IDF ağırlıklandırması veya Bernoulli Naive Bayes varyantını eklemek ve karşılaştırmak",
+    "k-fold çapraz doğrulama komutu eklemek",
+    "Çok sınıflı sınıflandırma (örn. haber kategorileri) ve macro/micro F1 raporu",
+    "Çevrimiçi (incremental) öğrenme: mevcut modele yeni örnekler ekleyerek güncelleme",
+    "net/http ile küçük bir /predict JSON uç noktası sunmak",
+    "Basit Türkçe kök bulma (stemming) ekleyip etkisini ölçmek"
+  ],
+  "language": "go",
+  "category": "makine-ogrenmesi",
+  "difficulty": 1
+}

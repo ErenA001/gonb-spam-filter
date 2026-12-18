@@ -1,0 +1,23 @@
+# Python / Node leftovers (kept out of the repo by policy)
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# Go build and test artifacts
+/bin/
+/gonb
+*.test
+*.out
+coverage.out
+
+# Locally trained models (the golden test model lives in internal/nb/testdata)
+/model.json
+*.model.json
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+.pytest_cache/

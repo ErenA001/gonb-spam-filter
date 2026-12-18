@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "alpha": 1,
+  "doc_counts": {
+    "ham": 2,
+    "spam": 2
+  },
+  "token_counts": {
+    "ham": {
+      "lunch": 1,
+      "meeting": 2,
+      "tomorrow": 2
+    },
+    "spam": {
+      "cash": 1,
+      "free": 3,
+      "prize": 1,
+      "win": 1
+    }
+  }
+}
